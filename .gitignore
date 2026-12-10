@@ -1,0 +1,5 @@
+node_modules/
+site/
+dist/
+_to_delete/
+.DS_Store
