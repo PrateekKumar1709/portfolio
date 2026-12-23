@@ -4,446 +4,192 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prateek Kumar, AI infrastructure engineer</title>
-<meta name="description" content="Prateek Kumar builds LLM inference and GPU fleet infrastructure: prefix-aware routing in llm-d, peer-to-peer model delivery across a GPU fleet, and fleet-wide observability.">
+<meta name="description" content="Prateek Kumar is a Staff Software Engineer in AMD’s AI Group. He builds LLM inference infrastructure: model caching, prefix-aware routing in llm-d, telemetry and GPU health.">
+<link rel="canonical" href="https://prateekkumar1709.github.io/portfolio/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://prateekkumar1709.github.io/portfolio/">
 <meta property="og:title" content="Prateek Kumar, AI infrastructure engineer">
-<meta property="og:description" content="From silicon to serving: the platform that runs LLMs on AMD GPUs.">
-<meta name="theme-color" content="#000000">
+<meta property="og:description" content="From silicon to serving: I build the platform that runs LLMs on AMD GPUs.">
+<meta property="og:image" content="https://prateekkumar1709.github.io/portfolio/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prateek Kumar. From silicon to serving.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Prateek Kumar","jobTitle":"Staff Software Engineer","worksFor":{"@type":"Organization","name":"AMD"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"New York University"},{"@type":"CollegeOrUniversity","name":"SRM University"}],"url":"https://prateekkumar1709.github.io/portfolio/","sameAs":["https://www.linkedin.com/in/prateek1709/","https://github.com/PrateekKumar1709"],"knowsAbout":["LLM inference","GPU infrastructure","Kubernetes","llm-d","OpenTelemetry"]}</script>
+<meta name="theme-color" content="#05070b">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-scene="stage">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="chev" viewBox="0 0 8 14"><path d="M1.2 1.2 6.6 7l-5.4 5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-cloak" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><path d="M8.5 12h7"/></g></symbol>
-  <symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 17.5a9 9 0 1 1 15.6 0"/><path d="m12 13 4.2-4.2"/><circle cx="12" cy="13" r="1.4" fill="currentColor"/></g></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c.6 4.2 2.6 6.4 7 7-4.4.6-6.4 2.8-7 7-.6-4.2-2.6-6.4-7-7 4.4-.6 6.4-2.8 7-7Z"/><path d="M19 3v3M17.5 4.5h3"/></g></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></g></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g></symbol>
-  <symbol id="mark" viewBox="0 0 22 12"><g fill="currentColor"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="14" cy="2" r="1.6"/><circle cx="20" cy="2" r="1.6" fill="#4da3ff"/><circle cx="2" cy="10" r="1.6"/><circle cx="8" cy="10" r="1.6"/><circle cx="14" cy="10" r="1.6"/><circle cx="20" cy="10" r="1.6"/></g></symbol>
   <symbol id="ext" viewBox="0 0 12 12"><path d="M3.5 1.5h7v7M10.3 1.7 1.5 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="b-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  <symbol id="b-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".5"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/></symbol>
+  <symbol id="i-explore" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.4-3.4 2.8-5.3 6-5.3s5.6 1.9 6 5.3M15.5 5.2a3.2 3.2 0 0 1 0 5.8M17.8 14.6c1.9.8 3 2.5 3.2 4.9"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-10.8a6.5 6.5 0 0 1 13 0C18.5 15.3 12 21 12 21z"/><circle cx="12" cy="10.2" r="2.3"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3.2-3.2a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.2 3.2a4 4 0 0 0 5.7 5.7L12 17.7"/></symbol>
+  <symbol id="i-article" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 12.5h8M8 16h5"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M9 13h6M9 16.5h6"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-tutorial" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></symbol>
+  <symbol id="mark" viewBox="0 0 22 12"><g fill="currentColor"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="14" cy="2" r="1.6"/><circle cx="20" cy="2" r="1.6" fill="#4da3ff"/><circle cx="2" cy="10" r="1.6"/><circle cx="8" cy="10" r="1.6"/><circle cx="14" cy="10" r="1.6"/><circle cx="20" cy="10" r="1.6"/></g></symbol>
 </svg>
-
 <canvas id="scene" aria-hidden="true"></canvas>
-<div id="labels" aria-hidden="true">
-  <span class="label" data-for="routing" data-anchor="gateway">Gateway</span>
-  <span class="label" data-for="routing" data-anchor="router">Router</span>
-  <span class="label" data-for="routing" data-anchor="pods">Serving pods: GPUs and their KV cache</span>
-  <span class="label" data-for="observe" data-anchor="core">One alerting pipeline</span>
-  <span class="label" data-for="observe" data-anchor="filter">Duplicate and unused series dropped</span>
-  <span class="label" data-for="health" data-anchor="scan">Running diagnostics</span>
-</div>
+<div id="tip" aria-hidden="true"></div>
 
 <header class="nav">
-  <div class="nav-inner">
-    <div class="nav-card">
-    <a class="nav-name" href="#top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Prateek Kumar</a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#writing">Writing</a>
-      <a href="#upstream">Open source</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    </div>
-  </div>
+  <a class="nav-name" href="#top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Prateek Kumar</a>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#upstream">Open source</a><a href="#projects">Projects</a><a class="reach" href="https://www.linkedin.com/in/prateek1709/"><svg class="b" aria-hidden="true"><use href="#b-linkedin"/></svg>Connect</a></nav>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#upstream">Open source</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></details>
 </header>
 
 <main id="main">
-
-<section id="top" class="hero" data-scene="stage" data-x="0" data-y="-2.7" data-z="14.5">
-  <div class="hero-copy">
-    <a class="announce" href="https://llm-d.ai/blog/serving-long-context-workloads-with-llm-d-and-mori"><span class="tag tag-accent">New</span>Co-authored on the llm-d blog: long-context serving with MoRI<svg class="i"><use href="#chev"/></svg></a>
-    <h1><span>From silicon to serving.</span> <span>I build the platform that runs LLMs on AMD GPUs.</span></h1>
-    <p class="hero-sub">I’m Prateek Kumar, a Staff engineer in AMD’s AI Group. My work covers the path a model takes from GPU to endpoint: how weights reach the fleet, how requests find a warm cache, and how we know a GPU is healthy. Much of it ships upstream in llm-d.</p>
-    <div class="hero-actions">
-      <a class="btn btn-light" href="#work">See the work</a>
-      <a class="btn btn-ghost" href="#writing">Read the writing</a>
+<section id="top" class="hero" data-scene="hero">
+  <div class="hero-pin stage">
+    <div class="hero-copy">
+      <p class="hello"><b>Prateek Kumar</b> Staff Software Engineer, AMD AI Group</p>
+      <h1>From silicon to serving.</h1>
+      <p class="hero-sub">I build the platform that runs LLMs on AMD GPUs: how weights reach the fleet, how requests find a warm cache, and how we know a GPU is healthy.</p>
+      <div class="hero-actions"><a class="pill solid" href="#work">See my work</a><a class="pill" href="#about">About me</a></div>
+      <p class="hero-links"><a href="https://www.linkedin.com/in/prateek1709/"><svg class="b" aria-hidden="true"><use href="#b-linkedin"/></svg>LinkedIn</a><a href="https://github.com/PrateekKumar1709"><svg class="b" aria-hidden="true"><use href="#b-github"/></svg>GitHub</a></p>
     </div>
-    <nav class="proof caps" aria-label="What I build">
-      <a href="#delivery"><b>Model caching</b><span>Peer-to-peer delivery of weights and images</span></a>
-      <a href="#routing"><b>Request routing</b><span>Prompts sent to the warm KV cache</span></a>
-      <a href="#observability"><b>Telemetry</b><span>One pipeline for every cluster</span></a>
-      <a href="#gpu-health"><b>GPU health</b><span>Diagnose before writing a GPU off</span></a>
-    </nav>
+    <p class="proof"><span>Merged work in</span><a href="#upstream"><i class="logo"><img src="logos/profile-llm-d.svg" alt=""></i>llm-d</a><a href="#upstream"><i class="logo"><img src="logos/otel.png" alt=""></i>OpenTelemetry</a><a href="#upstream"><i class="logo"><img src="logos/eso.png" alt=""></i>External Secrets</a></p>
   </div>
 </section>
 
 <section id="work" aria-label="Selected work">
-
-  <article class="chapter" data-scene="fleet" data-x="3.6" data-z="12.5" id="delivery">
-    <div class="chapter-pin">
+  <nav class="rail" aria-label="Projects at AMD"><a href="#delivery">Model caching</a><a href="#routing">Request routing</a><a href="#observability">Telemetry</a><a href="#gpu-health">GPU health</a><a class="on" href="#about">Skip to about me</a></nav>
+  <article class="chapter" data-scene="delivery" id="delivery">
+    <div class="chapter-pin stage">
       <div class="chapter-copy">
-        <p class="kicker">Model and image delivery</p>
-        <h2>A peer-to-peer cache for model weights and images.</h2>
-        <p>I built a delivery layer on Dragonfly that turns the GPU fleet into its own registry. When a node needs a model or a container image, it reads from its own cache first, then pulls pieces from neighbouring nodes that already have them. The origin serves each file once.</p>
-        <ol class="how">
-          <li><b>Local first</b><span>Every node keeps a cache of the weights and images it has already run.</span></li>
-          <li><b>Then peers</b><span>On a miss, the file is fetched in pieces, in parallel, from nodes that hold it.</span></li>
-          <li><b>Origin last</b><span>A highly available scheduler tracks who has what, so the registry or model hub sees one pull per file.</span></li>
-        </ol>
-        <p class="tags uses"><span class="tag">Model caching</span><span class="tag">Container images</span><span class="tag">SGLang and vLLM CI</span></p>
+        <h2>A <span class="nb">peer-to-peer</span> cache for model weights and images.</h2>
+        <p>I built a delivery layer on Dragonfly that turns the GPU fleet into its own registry. A node that needs a model or a container image pulls it from neighbours that already have it, and the origin serves each file once.</p>
+        <ol class="how"><li><b>Local first</b><span>Every node keeps the weights and images it has already run.</span></li><li><b>Then peers</b><span>On a miss, the file arrives in pieces, in parallel, from nodes that hold it.</span></li><li><b>Origin last</b><span>A highly available scheduler tracks who has what, so the registry or model hub sees one pull per file.</span></li></ol>
+        <p class="uses">In use for model caching, container images, and SGLang and vLLM CI.</p>
       </div>
-      <p class="readout">Each point is a GPU. Blue light is pieces moving between peers; the rare red trace is a pull that goes out to the origin.</p>
+      <div class="console"><p data-say="delivery">Every tile is a node. A model arrives once and spreads from there.</p></div>
     </div>
   </article>
-
-  <article class="chapter" data-scene="routing" data-x="3.2" data-y="-0.2" data-s="0.82" data-z="14" id="routing">
-    <div class="chapter-pin">
+  <article class="chapter" data-scene="routing" id="routing">
+    <div class="chapter-pin stage">
       <div class="chapter-copy">
-        <p class="kicker">Inference routing, llm-d</p>
         <h2>Prefix-aware routing for LLM serving.</h2>
-        <p>Most requests to a model share long prompt prefixes: system prompts, tool definitions, chat history. Computing that prefix (prefill) is the slow part. In llm-d I set up routing that sends each request to the pod whose KV cache already holds its prefix, so prefill is skipped and the first token arrives sooner.</p>
-        <ol class="how">
-          <li><b>Score</b><span>The router scores every pod on cached prefix tokens and current load.</span></li>
-          <li><b>Route</b><span>The request lands where it can reuse the most cache without overloading a pod.</span></li>
-          <li><b>Trace</b><span>OpenTelemetry spans I added to the coordinator show where each request spends its time.</span></li>
-        </ol>
-        <div class="seg" role="group" aria-label="Routing policy in the illustration">
-          <button type="button" data-route="random" aria-pressed="false">Random</button>
-          <button type="button" data-route="prefix" aria-pressed="true">Prefix-aware</button>
-        </div>
-        <p class="links">
-          <a class="textlink" href="https://llm-d.ai/blog/serving-long-context-workloads-with-llm-d-and-mori">Read the long-context article <svg class="i"><use href="#chev"/></svg></a>
-          <a class="textlink" href="https://github.com/llm-d/llm-d-router/pull/2975">Tracing PR <svg class="i"><use href="#chev"/></svg></a>
-        </p>
+        <p>Most requests to a model share long prefixes: system prompts, tool definitions, chat history. Computing one is the slow part. In llm-d I set up routing that sends each request to the pod whose KV cache already holds its prefix, so prefill is skipped and the first token arrives sooner.</p>
+        <ol class="how"><li><b>Score</b><span>The router scores every pod on cached prefix tokens and current load.</span></li><li><b>Route</b><span>The request lands where it can reuse the most cache without overloading a pod.</span></li><li><b>Trace</b><span>OpenTelemetry spans I added to the coordinator show where each request spends its time.</span></li></ol>
+        <p class="uses"><a href="https://llm-d.ai/blog/serving-long-context-workloads-with-llm-d-and-mori">Read the long-context article</a> <a href="https://github.com/llm-d/llm-d-router/pull/2975">See the tracing PR</a></p>
       </div>
-      <p class="readout" data-readout="routing">Colors are prompt prefixes. The grid on each pod is its KV cache: a miss wipes it and recomputes the prefill while requests queue.</p>
+      <div class="console"><p data-say="routing">Random routing. Red fibres are cache misses: the prefix has to be computed again.</p></div>
     </div>
   </article>
-
-  <article class="chapter" data-scene="observe" data-x="3.5" data-y="-1.0" data-s="0.8" data-z="14" id="observability">
-    <div class="chapter-pin">
+  <article class="chapter" data-scene="telemetry" id="observability">
+    <div class="chapter-pin stage">
       <div class="chapter-copy">
-        <p class="kicker">Fleet observability</p>
         <h2>One telemetry pipeline for every GPU cluster.</h2>
-        <p>I designed the observability platform for a GPU fleet spread across clusters and clouds. Every cluster ships its metrics through one pipeline that drops what nobody uses before it is stored, so what remains is the signal engineers act on: GPU health and capacity.</p>
-        <ol class="how">
-          <li><b>Collect</b><span>Alloy and Prometheus scrape each cluster from one shared configuration.</span></li>
-          <li><b>Filter</b><span>Duplicate scrapes and high-cardinality series nobody queries are dropped at the edge.</span></li>
-          <li><b>Alert</b><span>A single, tested alerting pipeline replaces a separate stack per cluster.</span></li>
-        </ol>
-        <p class="tags uses"><span class="tag">GPU health</span><span class="tag">Capacity planning</span><span class="tag">On-call alerting</span></p>
+        <p>I designed the observability platform for a GPU fleet spread across clusters and clouds. Every cluster ships its metrics through one pipeline that drops what nobody uses before it is stored. What remains is the signal engineers act on.</p>
+        <ol class="how"><li><b>Collect</b><span>Alloy and Prometheus scrape each cluster from one shared configuration.</span></li><li><b>Filter</b><span>Duplicate scrapes and high-cardinality series nobody queries are dropped at the edge.</span></li><li><b>Alert</b><span>A single, tested alerting pipeline replaces a separate stack per cluster.</span></li></ol>
+        <p class="uses">In use for GPU health, capacity planning and on-call alerting.</p>
       </div>
-      <p class="readout">Telemetry thins as it passes the filter. Only the series people use reach the pipeline.</p>
+      <div class="console"><p data-say="telemetry">Each row of towers is a metric. Most of them, nobody reads.</p></div>
     </div>
   </article>
-
-  <article class="chapter" data-scene="health" data-x="3.2" data-y="0.2" data-s="0.72" data-z="12.5" id="gpu-health">
-    <div class="chapter-pin">
+  <article class="chapter" data-scene="health" id="gpu-health">
+    <div class="chapter-pin stage">
       <div class="chapter-copy">
-        <p class="kicker">GPU health</p>
         <h2>Diagnostics that tell a broken GPU from a stuck one.</h2>
         <p>A node marked failed is capacity nobody can use, even when the hardware is fine. I built a GPU health checker that tests flagged nodes and sorts what it finds: software faults that a reboot clears, and hardware faults that need a repair.</p>
-        <ol class="how">
-          <li><b>Detect</b><span>Node Problem Detector watches every node and flags GPU errors.</span></li>
-          <li><b>Diagnose</b><span>The checker runs targeted GPU tests and classifies the fault.</span></li>
-          <li><b>Remediate</b><span>Medik8s reboots recoverable nodes back into service; real failures are cordoned for repair.</span></li>
-        </ol>
+        <ol class="how"><li><b>Detect</b><span>Node Problem Detector watches every node and flags GPU errors.</span></li><li><b>Diagnose</b><span>The checker runs targeted GPU tests and classifies the fault.</span></li><li><b>Remediate</b><span>Medik8s reboots recoverable nodes back into service; real failures are cordoned for repair.</span></li></ol>
       </div>
-      <p class="readout">Healthy boards go back into service. Real faults go to repair.</p>
+      <div class="console"><p data-say="health">Faulty nodes leave the ring and pass through the gate to be tested.</p></div>
     </div>
   </article>
 </section>
 
-<section id="writing" class="band night" data-scene="field" data-z="14">
-  <div class="wrap">
-    <header class="opener"><p class="kicker">Writing</p>
-    <h2 class="title">Notes from the serving stack</h2>
-    <p class="lede">Co-authored on the llm-d blog with the people who build it.</p></header>
-    <div class="features">
-      <a class="feature" href="https://llm-d.ai/blog/serving-long-context-workloads-with-llm-d-and-mori">
-        <div class="feature-art" aria-hidden="true">
-          <svg viewBox="0 0 520 260" role="img">
-            <defs><linearGradient id="kvg" gradientUnits="userSpaceOnUse" x1="192" y1="0" x2="328" y2="0"><stop offset="0" stop-color="#4da3ff" stop-opacity=".2"/><stop offset=".5" stop-color="#4da3ff"/><stop offset="1" stop-color="#4da3ff" stop-opacity=".2"/></linearGradient></defs>
-            <g font-family="Geist Mono, monospace" font-size="13" font-weight="500">
-              <rect x="36" y="58" width="150" height="144" rx="18" fill="#1d1d1f" stroke="rgba(255,255,255,.12)"/>
-              <text x="56" y="88" fill="#f5f5f7" font-size="15" font-weight="600">Prefill</text>
-              <text x="56" y="108" fill="#86868b">long prompt in</text>
-              <g fill="#3a3a3c"><rect x="56" y="126" width="22" height="22" rx="5"/><rect x="84" y="126" width="22" height="22" rx="5"/><rect x="112" y="126" width="22" height="22" rx="5"/><rect x="140" y="126" width="22" height="22" rx="5"/><rect x="56" y="154" width="22" height="22" rx="5"/><rect x="84" y="154" width="22" height="22" rx="5"/><rect x="112" y="154" width="22" height="22" rx="5"/><rect x="140" y="154" width="22" height="22" rx="5"/></g>
-              <rect x="334" y="58" width="150" height="144" rx="18" fill="#1d1d1f" stroke="rgba(255,255,255,.12)"/>
-              <text x="354" y="88" fill="#f5f5f7" font-size="15" font-weight="600">Decode</text>
-              <text x="354" y="108" fill="#86868b">tokens out</text>
-              <g fill="#3a3a3c"><rect x="354" y="126" width="22" height="22" rx="5"/><rect x="382" y="126" width="22" height="22" rx="5"/><rect x="410" y="126" width="22" height="22" rx="5"/><rect x="438" y="126" width="22" height="22" rx="5"/><rect x="354" y="154" width="22" height="22" rx="5"/><rect x="382" y="154" width="22" height="22" rx="5"/><rect x="410" y="154" width="22" height="22" rx="5"/><rect x="438" y="154" width="22" height="22" rx="5"/></g>
-              <path class="flow" d="M192 130 H328" stroke="url(#kvg)" stroke-width="3" stroke-linecap="round" fill="none"/>
-              <text x="260" y="114" fill="#a1a1a6" text-anchor="middle">KV cache</text>
-              <text x="260" y="156" fill="#6e6e73" text-anchor="middle">MoRI-IO, RDMA</text>
-            </g>
-          </svg>
-        </div>
-        <div class="feature-body">
-          <p class="post-meta"><span class="tag">Inference</span><span class="tag">KV cache</span><span class="meta-txt">llm-d blog, Nov 2026</span></p>
-          <h3>MoRI in llm-d: P/D disaggregation and expert parallelism for long context with GLM-5.3 on MI355X</h3>
-          <p>How splitting prefill from decode, and moving the KV cache between them over RDMA, changes long-context serving on AMD GPUs.</p>
-          <span class="tile-go">Read the article <svg class="i"><use href="#ext"/></svg></span><span class="byline">Co-author</span>
-        </div>
-      </a>
-      <a class="feature" href="https://llm-d.ai/blog/end-to-end-and-fine-grained-tracing-in-llm-d">
-        <div class="feature-art" aria-hidden="true">
-          <svg viewBox="0 0 520 260" role="img">
-            <g font-family="Geist Mono, monospace" font-size="13" font-weight="500">
-              <line x1="140" y1="40" x2="140" y2="226" stroke="rgba(255,255,255,.08)"/>
-              <line x1="240" y1="40" x2="240" y2="226" stroke="rgba(255,255,255,.08)"/>
-              <line x1="340" y1="40" x2="340" y2="226" stroke="rgba(255,255,255,.08)"/>
-              <line x1="440" y1="40" x2="440" y2="226" stroke="rgba(255,255,255,.08)"/>
-              <text x="36" y="66" fill="#a1a1a6">Gateway</text><rect class="span" x="140" y="54" width="330" height="16" rx="5" fill="#48484a"/>
-              <text x="36" y="102" fill="#a1a1a6">Router</text><rect class="span" x="150" y="90" width="64" height="16" rx="5" fill="#636366"/>
-              <text x="36" y="138" fill="#a1a1a6">Coordinator</text><rect class="span" x="214" y="126" width="250" height="16" rx="5" fill="#8e8e93"/>
-              <text x="36" y="174" fill="#a1a1a6">Prefill</text><rect class="span" x="222" y="162" width="96" height="16" rx="5" fill="#4da3ff"/>
-              <text x="36" y="210" fill="#a1a1a6">Decode</text><rect class="span" x="318" y="198" width="140" height="16" rx="5" fill="#b8dcff"/>
-            </g>
-          </svg>
-        </div>
-        <div class="feature-body">
-          <p class="post-meta"><span class="tag">Observability</span><span class="tag">Tracing</span><span class="meta-txt">llm-d blog, Aug 2026</span></p>
-          <h3>Seeing through the stack: end-to-end and fine-grained tracing in llm-d</h3>
-          <p>Following one inference request across routing, coordination, and serving, with the context propagation and spans that show where the time goes.</p>
-          <span class="tile-go">Read the article <svg class="i"><use href="#ext"/></svg></span><span class="byline">Co-author</span>
-        </div>
-      </a>
+<section id="about" class="band first" data-scene="none"><div class="wrap">
+  <div class="about">
+    <div class="bio">
+      <h2 class="rise">I work on the part of AI most people never see.</h2>
+      <p>I’m a Staff Software Engineer in AMD’s AI Group in New York. I build the infrastructure underneath large language models: what decides how quickly a model loads, where a request goes, and whether the GPU below can be trusted.</p>
+      <p>I came to it from operations. I started in Bengaluru, building monitoring for order-management systems. I moved to New York for a master’s at NYU, then built ML platforms at Intent HQ before joining AMD. The thread through all of it is shared infrastructure that other engineers can rely on.</p>
+      <p>I do as much of it as I can in the open, in llm-d and the projects around it, and I write about what I learn.</p>
     </div>
-    <a class="row-link" href="https://github.com/cncf/toc/issues/1675">
-      <span class="row-icon"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg></span>
-      <span class="row-text"><b>Foundations and framework for sustainable AI in cloud-native environments</b><span>CNCF whitepaper, contributor, in progress</span></span>
-      <svg class="i"><use href="#ext"/></svg>
-    </a>
+    <dl class="facts">
+      <div><svg class="i" aria-hidden="true"><use href="#i-work"/></svg><dt>Working on</dt><dd>Model delivery, prefix-aware routing, telemetry and GPU health for LLM serving</dd></div>
+      <div><svg class="i" aria-hidden="true"><use href="#i-explore"/></svg><dt>Exploring</dt><dd>Topology-aware GPU scheduling with Kueue, inference autoscaling with KEDA and KServe, and KV-cache placement for split prefill and decode</dd></div>
+      <div><svg class="i" aria-hidden="true"><use href="#i-people"/></svg><dt>Community</dt><dd>OpenGitOps patterns and security teams, CNCF whitepapers</dd></div>
+      <div><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><dt>Based in</dt><dd>New York, open to relocating anywhere in the US</dd></div>
+      <div><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><dt>Find me</dt><dd class="finds"><a href="https://www.linkedin.com/in/prateek1709/"><svg class="b" aria-hidden="true"><use href="#b-linkedin"/></svg>LinkedIn</a><a href="https://github.com/PrateekKumar1709"><svg class="b" aria-hidden="true"><use href="#b-github"/></svg>GitHub</a><a href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7194460474376114178"><svg class="i" aria-hidden="true"><use href="#i-article"/></svg>Newsletter</a></dd></div>
+    </dl>
   </div>
-</section>
+</div></section>
 
-<section id="upstream" class="band light light-first" data-scene="field" data-z="14">
-  <div class="wrap">
-    <header class="opener"><p class="kicker">Open source</p>
-    <h2 class="title">Work in the open</h2>
-    <p class="lede">Features and fixes I have landed in llm-d, OpenTelemetry, External Secrets Operator, and the Open Model Initiative.</p></header>
-    <div class="oss-grid">
-      <article class="oss-card oss-lead">
-        <header class="oss-head">
-          <span class="app"><img src="logos/profile-llm-d.svg" alt=""></span>
-          <div><h3>llm-d</h3><p>llm-d, llm-d-router, llm-d-infra</p></div>
-          <p class="oss-count"><b>11</b> merged</p>
-        </header>
-        <ul class="prs">
-          <li><a href="https://github.com/llm-d/llm-d-router/pull/2975"><span class="pr">#2975</span>OpenTelemetry tracing for the coordinator, in Go</a></li>
-          <li><a href="https://github.com/llm-d/llm-d-infra/pull/243"><span class="pr">#243</span>Reusable nightly end-to-end workflow for the AMD ROCm cluster</a></li>
-          <li><a href="https://github.com/llm-d/llm-d/pull/2583"><span class="pr">#2583</span>AMD ROCm deploy script for the KEDA and EPP autoscaling nightly</a></li>
-          <li><a href="https://github.com/llm-d/llm-d/pull/2467"><span class="pr">#2467</span>AMD ROCm support for the WVA autoscaling nightly</a></li>
-          <li><a href="https://github.com/llm-d/llm-d/pull/2153"><span class="pr">#2153</span>Persistent model cache for vLLM on AMD</a></li>
-        </ul>
-        <a class="tile-go" href="https://github.com/llm-d/llm-d/pulls?q=is%3Apr+author%3APrateekKumar1709+is%3Amerged">All merged llm-d PRs <svg class="i"><use href="#ext"/></svg></a>
-      </article>
-      <article class="oss-card">
-        <header class="oss-head">
-          <span class="app"><img src="logos/omi.png" alt=""></span>
-          <div><h3>Open Model Initiative</h3><p>Data pipeline</p></div>
-          <p class="oss-count"><b>4</b> merged</p>
-        </header>
-        <ul class="prs">
-          <li><a href="https://github.com/Open-Model-Initiative/OMI-Data-Pipeline/pull/30"><span class="pr">#30</span>API and database smoke tests</a></li>
-          <li><a href="https://github.com/Open-Model-Initiative/OMI-Data-Pipeline/pull/197"><span class="pr">#197</span>DCO sign-off hook</a></li>
-          <li><a href="https://github.com/Open-Model-Initiative/OMI-Data-Pipeline/pull/28"><span class="pr">#28</span>flake8 pipeline check</a></li>
-        </ul>
-      </article>
-      <article class="oss-card">
-        <header class="oss-head">
-          <span class="app"><img src="logos/eso.png" alt=""></span>
-          <div><h3>External Secrets Operator</h3><p>Helm chart and docs</p></div>
-          <p class="oss-count"><b>2</b> merged</p>
-        </header>
-        <ul class="prs">
-          <li><a href="https://github.com/external-secrets/external-secrets/pull/3774"><span class="pr">#3774</span>values.schema.json generation for the Helm chart</a></li>
-          <li><a href="https://github.com/external-secrets/external-secrets/pull/3806"><span class="pr">#3806</span>helm-docs image update</a></li>
-        </ul>
-      </article>
-      <article class="oss-card">
-        <header class="oss-head">
-          <span class="app"><img src="logos/otel.png" alt=""></span>
-          <div><h3>OpenTelemetry Collector</h3><p>Build tooling</p></div>
-          <p class="oss-count"><b>1</b> merged</p>
-        </header>
-        <ul class="prs">
-          <li><a href="https://github.com/open-telemetry/opentelemetry-collector/pull/11223"><span class="pr">#11223</span>mdatagen replace option for the check-contrib target</a></li>
-        </ul>
-      </article>
-    </div>
-    <div class="oss-more">
-      <p class="oss-more-title">In review, and community</p>
-      <a href="https://github.com/sgl-project/sglang/pull/47972"><img src="logos/sglang.svg" alt="">SGLang <span>#47972, HF proxy for AMD CI</span></a>
-      <a href="https://github.com/actions/actions-runner-controller/pull/4430"><img src="logos/github-actions.svg" alt="">Actions Runner Controller <span>#4430, listener metrics</span></a>
-      <a href="https://github.com/kubernetes-sigs/kubespray/pull/13120"><img src="logos/profile-kubernetes.svg" alt="">Kubespray <span>#13120, image-pull timeout</span></a>
-      <a href="https://github.com/open-gitops/project"><img src="logos/opengitops.png" alt="">OpenGitOps <span>team member, Patterns and content/security</span></a>
-    </div>
+<section id="experience" class="band" data-scene="none"><div class="wrap">
+  <header class="head rise"><h2>Experience</h2></header>
+  <ol class="line">
+    <li><p class="when">Jun 2025 to now</p><span class="node"><i class="logo"><img loading="lazy" src="logos/amd.svg" alt=""></i></span><div class="job"><h3>Staff Software Engineer</h3><p class="co">AMD, AI Group, New York</p><p>I build the infrastructure AMD uses to serve and test LLMs on Instinct GPUs: a <a href="#delivery">peer-to-peer cache</a> for model weights and images, <a href="#routing">prefix-aware routing</a> on llm-d, a <a href="#observability">shared telemetry pipeline</a>, and <a href="#gpu-health">GPU health diagnostics</a> that keep faulty nodes out of service.</p><ul class="chips"><li>llm-d</li><li>vLLM</li><li>SGLang</li><li>Kubernetes</li><li>Dragonfly</li><li>OpenTelemetry</li><li>ROCm</li><li>Go</li></ul></div></li>
+    <li><p class="when">May 2023 to Apr 2025</p><span class="node"><i class="logo bleed"><img loading="lazy" src="logos/intenthq.svg" alt=""></i></span><div class="job"><h3>Software Engineer, ML Platform</h3><p class="co">Intent HQ, New York</p><p>I built the platform ML teams used to put models into production: reusable KServe onboarding, GitOps promotion, and pipelines for what the models produced. Getting a model from artifact to endpoint went from a working day to under an hour.</p><ul class="chips"><li>KServe</li><li>Argo CD</li><li>Dagster</li><li>Kubernetes</li><li>AWS</li><li>Python</li></ul></div></li>
+    <li><p class="when">Jul 2017 to Jul 2021</p><span class="node"><i class="logo"><img loading="lazy" src="logos/pivotree.png" alt=""></i></span><div class="job"><h3>Senior Software Engineer</h3><p class="co">Pivotree, Bengaluru</p><p>I led the team building YANTRA Control Tower, a monitoring product for IBM Sterling. Our work made order processing faster and incidents quicker to resolve.</p><ul class="chips"><li>Java</li><li>IBM Sterling</li><li>Monitoring</li></ul></div></li>
+  </ol>
+  <h3 class="sub">Education</h3>
+  <div class="edu"><article class="card"><i class="logo"><img loading="lazy" src="logos/nyu.svg" alt=""></i><div><h4>New York University</h4><p>M.S. Computer Science</p></div><span>2023</span></article><article class="card"><i class="logo"><img loading="lazy" src="logos/srm.png" alt=""></i><div><h4>SRM University, Chennai</h4><p>B.Tech Computer Science</p></div><span>2017</span></article></div>
+</div></section>
+
+<section id="writing" class="band" data-scene="none"><div class="wrap">
+  <div class="head-row"><header class="head rise"><h2>Writing and papers</h2><p>What I have published, and what I am working on with others.</p></header><div class="tabs" role="group" aria-label="Filter by type"><!-- writing:tabs --></div></div>
+  <div class="posts"><!-- writing:cards --></div>
+  <ul class="entries"><!-- writing:list --></ul>
+</div></section>
+
+<section id="upstream" class="band" data-scene="none"><div class="wrap">
+  <header class="head rise"><h2>Open source</h2><p>Features and fixes I have landed in projects other people run.</p></header>
+  <div class="oss-grid">
+    <article class="card oss lead"><header><i class="logo"><img loading="lazy" src="logos/profile-llm-d.svg" alt=""></i><div><h3>llm-d</h3><p>Distributed LLM inference on Kubernetes</p></div></header><ul><li><a href="https://github.com/llm-d/llm-d-router/pull/2975"><span>OpenTelemetry tracing for the coordinator, in Go</span><small>#2975</small></a></li><li><a href="https://github.com/llm-d/llm-d/pull/2153"><span>Persistent model cache for vLLM on AMD</span><small>#2153</small></a></li><li><a href="https://github.com/llm-d/llm-d-infra/pull/243"><span>Reusable nightly end-to-end workflow for the AMD ROCm cluster</span><small>#243</small></a></li><li><a href="https://github.com/llm-d/llm-d/pull/2583"><span>AMD ROCm deploy script for the KEDA and EPP autoscaling nightly</span><small>#2583</small></a></li><li><a href="https://github.com/llm-d/llm-d/pull/2467"><span>AMD ROCm support for the WVA autoscaling nightly</span><small>#2467</small></a></li><li><a href="https://github.com/llm-d/llm-d/pull/2310"><span>Match the model ID to the served model name</span><small>#2310</small></a></li></ul><a class="all" href="https://github.com/llm-d/llm-d/pulls?q=is%3Apr+author%3APrateekKumar1709+is%3Amerged">All my merged llm-d work <svg class="x" aria-hidden="true"><use href="#ext"/></svg></a></article>
+    <article class="card oss"><header><i class="logo"><img loading="lazy" src="logos/otel.png" alt=""></i><div><h3>OpenTelemetry Collector</h3><p>Vendor-neutral telemetry</p></div></header><ul><li><a href="https://github.com/open-telemetry/opentelemetry-collector/pull/11223"><span>mdatagen replace option for the check-contrib target</span><small>#11223</small></a></li></ul></article>
+    <article class="card oss"><header><i class="logo"><img loading="lazy" src="logos/eso.png" alt=""></i><div><h3>External Secrets Operator</h3><p>Secrets for Kubernetes</p></div></header><ul><li><a href="https://github.com/external-secrets/external-secrets/pull/3774"><span>values.schema.json generation for the Helm chart</span><small>#3774</small></a></li><li><a href="https://github.com/external-secrets/external-secrets/pull/3806"><span>helm-docs image update</span><small>#3806</small></a></li></ul></article>
+    <article class="card oss"><header><i class="logo"><img loading="lazy" src="logos/omi.png" alt=""></i><div><h3>Open Model Initiative</h3><p>Open data pipeline for models</p></div></header><ul><li><a href="https://github.com/Open-Model-Initiative/OMI-Data-Pipeline/pull/30"><span>API and database smoke tests</span><small>#30</small></a></li><li><a href="https://github.com/Open-Model-Initiative/OMI-Data-Pipeline/pull/197"><span>DCO sign-off hook</span><small>#197</small></a></li><li><a href="https://github.com/Open-Model-Initiative/OMI-Data-Pipeline/pull/28"><span>flake8 pipeline check</span><small>#28</small></a></li></ul></article>
   </div>
-</section>
+  <p class="also-oss"><b>Also contributing to</b>
+    <a href="https://github.com/sgl-project/sglang/pull/47972"><i class="logo"><img loading="lazy" src="logos/sglang.svg" alt=""></i>SGLang</a><a href="https://github.com/actions/actions-runner-controller/pull/4430"><i class="logo"><img loading="lazy" src="logos/github-actions.svg" alt=""></i>Actions Runner Controller</a><a href="https://github.com/kubernetes-sigs/kubespray/pull/13120"><i class="logo"><img loading="lazy" src="logos/profile-kubernetes.svg" alt=""></i>Kubespray</a><a href="https://github.com/open-gitops/project"><i class="logo"><img loading="lazy" src="logos/opengitops.png" alt=""></i>OpenGitOps</a></p>
+</div></section>
 
-<section id="projects" class="band light" data-scene="field" data-z="14">
-  <div class="wrap">
-    <header class="opener"><p class="kicker">Projects</p>
-    <h2 class="title">Built on my own time</h2>
-    <p class="lede">Local inference, agents, and the tools to measure them.</p></header>
-    <div class="bento">
-      <a class="tile tile-hero" href="https://github.com/PrateekKumar1709/cloak">
-        <span class="tile-icon"><svg viewBox="0 0 24 24"><use href="#i-cloak"/></svg></span>
-        <h3>Cloak</h3><p class="tags"><span class="tag">Go</span><span class="tag">Lemonade</span><span class="tag">Local inference</span></p>
-        <p class="tile-lede">A privacy layer for cloud AI. Point any OpenAI or Anthropic client at it with one environment variable, and a local Lemonade model pseudonymizes PII and secrets before a request leaves your machine, then restores them in the streamed answer.</p>
-        <div class="redact" aria-label="Example of Cloak redaction">
-          <p class="r-from">Email jane@acme.io about the db-prod-3 outage</p>
-          <p class="r-to">Email <b>EMAIL_1</b> about the <b>HOST_1</b> outage</p>
-        </div>
-        <p class="tile-foot">Prompts that hit a block policy, like an AWS key, are answered on-device and never forwarded. Built for the AMD Lemonade Developer Challenge.</p>
-        <span class="tile-go">View on GitHub <svg class="i"><use href="#ext"/></svg></span>
-      </a>
-      <div class="tile">
-        <span class="tile-icon"><svg viewBox="0 0 24 24"><use href="#i-gauge"/></svg></span>
-        <h3>LemonBench</h3>
-        <p class="tile-lede">A timing studio for Lemonade that produces scorecards for local inference.</p>
-        <ul class="chips"><li>Chat tokens/s</li><li>Time to first token</li><li>Model load</li><li>Whisper ASR</li></ul>
-        <p class="tags"><span class="tag">Go</span><span class="tag">Benchmarking</span></p>
+<section id="projects" class="band" data-scene="none"><div class="wrap">
+  <header class="head rise"><h2>Side projects</h2><p>Things I built on my own time: local inference, agents, and tools to measure them.</p></header>
+  <article class="card cloak"><div class="cloak-text"><h3>Cloak</h3>
+    <p>A privacy layer for cloud AI. A local model swaps out personal data and secrets before a request leaves your machine, then restores them in the streamed answer. It works with any OpenAI or Anthropic client.</p>
+    <p>Prompts that hit a block policy, like an AWS key, are answered on-device and never forwarded. I built it for the AMD Lemonade Developer Challenge.</p><ul class="chips"><li>Go</li><li>Lemonade</li><li>Local inference</li></ul>
+    <a class="all" href="https://github.com/PrateekKumar1709/cloak"><svg class="b" aria-hidden="true"><use href="#b-github"/></svg>View on GitHub <svg class="x" aria-hidden="true"><use href="#ext"/></svg></a></div>
+    <div class="demo">
+        <label for="cloak-in">You type</label>
+        <textarea id="cloak-in" rows="3" spellcheck="false">Email Jane at jane@acme.io about the db-prod-3 outage</textarea>
+        <p class="demo-label" id="cloak-l">The cloud sees</p>
+        <p id="cloak-out" class="sees" aria-labelledby="cloak-l"></p>
+        <div class="demo-foot"><span id="cloak-note"></span></div>
+        <p class="fine">A small imitation running in this page. The real one uses a local model.</p>
       </div>
-      <div class="tile">
-        <span class="tile-icon"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
-        <h3>Flare</h3>
-        <p class="tile-lede">A multimodal creative pipeline on Lemonade.</p>
-        <ol class="steps"><li>Speech in</li><li>Composed narration</li><li>Image prompts out</li></ol>
-        <p class="tags"><span class="tag">Go</span><span class="tag">Whisper</span><span class="tag">Diffusion</span></p>
-      </div>
-      <a class="tile" href="https://github.com/PrateekKumar1709/policyguard">
-        <span class="tile-icon"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></span>
-        <h3>PolicyGuard</h3>
-        <p class="tile-lede">An MCP server that agents call before they act: action validation, trust levels, wildcard policies, audit history, and incident tracking, with a working kagent integration.</p>
-        <p class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">Kubernetes</span></p>
-        <span class="tile-go">View on GitHub <svg class="i"><use href="#ext"/></svg></span>
-      </a>
-    </div>
-    <div class="earlier">
-      <h3>Earlier, at NYU</h3>
-      <ul>
-        <li><a href="https://github.com/PrateekKumar1709/Spotify-Song-Recommendation-System">Song recommendations from Spotify API data</a></li>
-        <li><a href="https://github.com/PrateekKumar1709/AWS-Dining-Concierge-Chatbot">Dining concierge chatbot on AWS</a></li>
-        <li><a href="https://github.com/PrateekKumar1709/Stack-Overflow-Data-Analysis">Stack Overflow analysis with PySpark and Elasticsearch</a></li>
-        <li><a href="https://github.com/PrateekKumar1709/NLP-Text-Voice-Controlled-Photo-Album-Web-App">Photo album searchable by text and voice</a></li>
-      </ul>
-    </div>
+    </article>
+  <div class="trio">
+    <article class="card"><div class="mini bench" aria-hidden="true"><p>Chat tokens<i></i></p><p>First token<i></i></p><p>Model load<i></i></p><p>Whisper ASR<i></i></p></div><h3>LemonBench</h3><p>A timing studio for Lemonade that turns local inference into scorecards.</p><ul class="chips"><li>Go</li><li>Benchmarking</li></ul></article>
+    <article class="card"><div class="mini flare" aria-hidden="true"><span class="voice"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i><i style="--n:16"></i><i style="--n:17"></i><i style="--n:18"></i><i style="--n:19"></i><i style="--n:20"></i><i style="--n:21"></i></span><span class="says"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i></span><span class="paints"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i><i style="--n:16"></i><i style="--n:17"></i><i style="--n:18"></i><i style="--n:19"></i><i style="--n:20"></i><i style="--n:21"></i><i style="--n:22"></i><i style="--n:23"></i></span></div><h3>Flare</h3><p>A multimodal creative pipeline on Lemonade. Speech goes in, narration is composed, image prompts come out.</p><ul class="chips"><li>Go</li><li>Whisper</li><li>Diffusion</li></ul></article>
+    <article class="card"><div class="mini guard"><p>An agent asks to</p><div><button type="button" class="pill" data-ask="yes" data-why="Allowed at this trust level." aria-pressed="false">read logs</button><button type="button" class="pill" data-ask="no" data-why="Denied by policy, and logged." aria-pressed="true">delete namespace</button></div><p id="verdict" class="verdict no">Denied by policy, and logged.</p></div><h3><a href="https://github.com/PrateekKumar1709/policyguard">PolicyGuard <svg class="x" aria-hidden="true"><use href="#ext"/></svg></a></h3><p>An MCP server that agents call before they act, with trust levels, wildcard policies and an audit history.</p><ul class="chips"><li>Python</li><li>MCP</li><li>kagent</li></ul></article>
   </div>
-</section>
+  <div class="earlier"><h3 class="sub">Earlier, at NYU</h3><ul><li><a href="https://github.com/PrateekKumar1709/Spotify-Song-Recommendation-System">Song recommendations from Spotify API data</a></li><li><a href="https://github.com/PrateekKumar1709/AWS-Dining-Concierge-Chatbot">Dining concierge chatbot on AWS</a></li><li><a href="https://github.com/PrateekKumar1709/Stack-Overflow-Data-Analysis">Stack Overflow analysis with PySpark and Elasticsearch</a></li><li><a href="https://github.com/PrateekKumar1709/NLP-Text-Voice-Controlled-Photo-Album-Web-App">Photo album searchable by text and voice</a></li></ul></div>
+</div></section>
 
-<section id="experience" class="band light" data-scene="field" data-z="14">
-  <div class="wrap">
-    <header class="opener"><p class="kicker">Experience</p>
-    <h2 class="title">Seven years of shared infrastructure</h2></header>
-    <ol class="jobs">
-      <li>
-        <div class="job-head"><span class="app"><img src="logos/amd.svg" alt=""></span><div class="job-id"><h3>AMD</h3><p class="when">Jun 2025 to now</p></div></div>
-        <p class="role">Staff Software Engineer, AI Group, New York</p>
-        <p>I build the infrastructure AMD uses to serve and test LLMs on Instinct GPUs: a <a href="#delivery">peer-to-peer cache</a> that moves model weights and container images across the fleet, <a href="#routing">prefix-aware request routing</a> on llm-d, a <a href="#observability">shared telemetry pipeline</a>, and <a href="#gpu-health">GPU health diagnostics</a> that keep faulty nodes out of service. Much of it happens in the open: I contribute to llm-d, added end-to-end OpenTelemetry tracing to its router, and co-wrote llm-d blog posts on long-context serving with MoRI and on request tracing.</p>
-      </li>
-      <li>
-        <div class="job-head"><span class="app bleed"><img src="logos/intenthq.svg" alt=""></span><div class="job-id"><h3>Intent HQ</h3><p class="when">May 2023 to Apr 2025</p></div></div>
-        <p class="role">Software Engineer, ML Platform, New York</p>
-        <p>Reusable KServe onboarding and GitOps promotion cut model-artifact-to-endpoint time from 8 hours to 45 minutes for 20 models across four ML teams. Built a Dagster and Argo CD MLOps platform and a data platform handling more than 5 TB of model output a day.</p>
-      </li>
-      <li>
-        <div class="job-head"><span class="app"><img src="logos/pivotree.png" alt=""></span><div class="job-id"><h3>Pivotree</h3><p class="when">Jul 2017 to Jul 2021</p></div></div>
-        <p class="role">Senior Software Engineer, Bengaluru</p>
-        <p>Led a five-person team building YANTRA Control Tower, an IBM Sterling monitoring product with $10M in revenue. Cut p95 order-processing latency 25% and mean incident resolution time 30%.</p>
-      </li>
-    </ol>
-    <h3 class="sub-title">Education</h3>
-    <ol class="jobs edu">
-      <li>
-        <div class="job-head"><span class="app"><img src="logos/nyu.svg" alt=""></span><div class="job-id"><h3>New York University</h3><p class="when">2023</p></div></div>
-        <p class="role">M.S. Computer Science, New York</p>
-      </li>
-      <li>
-        <div class="job-head"><span class="app"><img src="logos/srm.png" alt=""></span><div class="job-id"><h3>SRM University</h3><p class="when">2017</p></div></div>
-        <p class="role">B.Tech Computer Science, Chennai</p>
-      </li>
-    </ol>
-  </div>
-</section>
+<section id="toolkit" class="band" data-scene="none"><div class="wrap">
+  <header class="head rise"><h2>Toolkit</h2></header>
+</div>
+  <div class="belts"><div class="belt" data-way="-1"><ul class="track"><li><i class="logo"><img src="logos/profile-vllm.svg" alt="" draggable="false"></i>vLLM</li><li><i class="logo"><img src="logos/c-profile-kubernetes.svg" alt="" draggable="false"></i>Kubernetes</li><li><i class="logo"><img src="logos/profile-llm-d.svg" alt="" draggable="false"></i>llm-d</li><li><i class="logo"><img src="logos/profile-rocm.svg" alt="" draggable="false"></i>ROCm</li><li><i class="logo"><img src="logos/sglang.svg" alt="" draggable="false"></i>SGLang</li><li><i class="logo"><img src="logos/c-profile-dragonfly.svg" alt="" draggable="false"></i>Dragonfly</li><li><i class="logo"><img src="logos/profile-kserve.svg" alt="" draggable="false"></i>KServe</li><li><i class="logo"><img src="logos/profile-rdma.svg" alt="" draggable="false"></i>RDMA</li><li><i class="logo"><img src="logos/c-profile-kueue.svg" alt="" draggable="false"></i>Kueue</li><li><i class="logo"><img src="logos/profile-mori.svg" alt="" draggable="false"></i>MoRI</li></ul></div><div class="belt" data-way="1"><ul class="track"><li><i class="logo"><img src="logos/c-profile-opentelemetry.svg" alt="" draggable="false"></i>OpenTelemetry</li><li><i class="logo"><img src="logos/c-profile-argo-cd.svg" alt="" draggable="false"></i>Argo CD</li><li><i class="logo"><img src="logos/c-profile-prometheus.svg" alt="" draggable="false"></i>Prometheus</li><li><i class="logo"><img src="logos/c-profile-keda.svg" alt="" draggable="false"></i>KEDA</li><li><i class="logo"><img src="logos/c-profile-grafana.svg" alt="" draggable="false"></i>Grafana</li><li><i class="logo"><img src="logos/c-profile-helm.svg" alt="" draggable="false"></i>Helm</li><li><i class="logo"><img src="logos/c-profile-opensearch.svg" alt="" draggable="false"></i>OpenSearch</li><li><i class="logo"><img src="logos/c-profile-terraform.svg" alt="" draggable="false"></i>Terraform</li><li><i class="logo"><img src="logos/c-logstash.svg" alt="" draggable="false"></i>Logstash</li><li><i class="logo"><img src="logos/c-docker.svg" alt="" draggable="false"></i>Docker</li></ul></div><div class="belt" data-way="-1"><ul class="track"><li><i class="logo"><img src="logos/c-profile-go.svg" alt="" draggable="false"></i>Go</li><li><i class="logo"><img src="logos/c-profile-kafka.svg" alt="" draggable="false"></i>Kafka</li><li><i class="logo"><img src="logos/c-profile-python.svg" alt="" draggable="false"></i>Python</li><li><i class="logo"><img src="logos/c-github-actions.svg" alt="" draggable="false"></i>GitHub Actions</li><li><i class="logo"><img src="logos/c-postgresql.svg" alt="" draggable="false"></i>PostgreSQL</li><li><i class="logo"><img src="logos/c-profile-aws.svg" alt="" draggable="false"></i>AWS</li><li><i class="logo"><img src="logos/c-profile-java.svg" alt="" draggable="false"></i>Java</li><li><i class="logo"><img src="logos/c-redis.svg" alt="" draggable="false"></i>Redis</li><li><i class="logo"><img src="logos/c-gnubash.svg" alt="" draggable="false"></i>Shell</li></ul></div></div>
+<div class="wrap"><p class="kit-also"><b>Also</b> SQL, External Secrets Operator, OpenFeature, Dagster, Argo Rollouts, Argo Workflows, Kyverno, Buildkite, Actions Runner Controller, Kubespray, containerd, Grafana Alloy, EKS, S3, IAM, CloudTrail, AWS Secrets Manager</p></div></section>
 
-<section id="toolkit" class="band light" data-scene="field" data-z="14">
-  <div class="wrap">
-    <header class="opener"><p class="kicker">Toolkit</p>
-    <h2 class="title">What I reach for</h2></header>
-    <div class="stack">
-          <div class="stack-row">
-        <p class="stack-name">Inference and serving</p>
-        <ul class="tools">
-              <li><span class="ico"><img src="logos/profile-vllm.svg" alt=""></span>vLLM</li>
-              <li><span class="ico"><img src="logos/sglang.svg" alt=""></span>SGLang</li>
-              <li><span class="ico"><img src="logos/profile-llm-d.svg" alt=""></span>llm-d</li>
-              <li><span class="ico"><img src="logos/profile-kserve.svg" alt=""></span>KServe</li>
-              <li><span class="ico"><img src="logos/profile-rocm.svg" alt=""></span>ROCm</li>
-              <li><span class="ico"><img src="logos/profile-mori.svg" alt=""></span>MoRI</li>
-              <li><span class="ico"><img src="logos/profile-rdma.svg" alt=""></span>RDMA</li>
-            </ul>
-      </div>
-          <div class="stack-row">
-        <p class="stack-name">GPU platforms and delivery</p>
-        <ul class="tools">
-              <li><span class="ico"><img src="logos/c-profile-kubernetes.svg" alt=""></span>Kubernetes</li>
-              <li><span class="ico"><img src="logos/c-profile-keda.svg" alt=""></span>KEDA</li>
-              <li><span class="ico"><img src="logos/c-profile-kueue.svg" alt=""></span>Kueue</li>
-              <li><span class="ico"><img src="logos/c-profile-dragonfly.svg" alt=""></span>Dragonfly</li>
-              <li><span class="ico"><img src="logos/c-profile-argo-cd.svg" alt=""></span>Argo CD</li>
-              <li><span class="ico"><img src="logos/c-profile-helm.svg" alt=""></span>Helm</li>
-              <li><span class="ico"><img src="logos/c-profile-terraform.svg" alt=""></span>Terraform</li>
-              <li><span class="ico"><img src="logos/c-docker.svg" alt=""></span>Docker</li>
-              <li><span class="ico"><img src="logos/c-github-actions.svg" alt=""></span>GitHub Actions</li>
-                    </ul>
-      </div>
-          <div class="stack-row">
-        <p class="stack-name">Observability and data</p>
-        <ul class="tools">
-              <li><span class="ico"><img src="logos/c-profile-opentelemetry.svg" alt=""></span>OpenTelemetry</li>
-              <li><span class="ico"><img src="logos/c-profile-prometheus.svg" alt=""></span>Prometheus</li>
-              <li><span class="ico"><img src="logos/c-profile-grafana.svg" alt=""></span>Grafana</li>
-              <li><span class="ico"><img src="logos/c-profile-opensearch.svg" alt=""></span>OpenSearch</li>
-              <li><span class="ico"><img src="logos/c-logstash.svg" alt=""></span>Logstash</li>
-              <li><span class="ico"><img src="logos/c-profile-kafka.svg" alt=""></span>Kafka</li>
-              <li><span class="ico"><img src="logos/c-postgresql.svg" alt=""></span>PostgreSQL</li>
-              <li><span class="ico"><img src="logos/c-redis.svg" alt=""></span>Redis</li>
-                </ul>
-      </div>
-          <div class="stack-row">
-        <p class="stack-name">Languages and cloud</p>
-        <ul class="tools">
-              <li><span class="ico"><img src="logos/c-profile-go.svg" alt=""></span>Go</li>
-              <li><span class="ico"><img src="logos/c-profile-python.svg" alt=""></span>Python</li>
-              <li><span class="ico"><img src="logos/c-profile-java.svg" alt=""></span>Java</li>
-                  <li><span class="ico"><img src="logos/c-gnubash.svg" alt=""></span>Shell</li>
-              <li><span class="ico"><img src="logos/c-profile-aws.svg" alt=""></span>AWS</li>
-            </ul>
-      </div>
-          <p class="stack-also"><span>Also</span>SQL, External Secrets Operator, OpenFeature, Dagster, Argo Rollouts, Argo Workflows, Kyverno, Buildkite, Actions Runner Controller, Kubespray, containerd, Grafana Alloy, EKS, S3, IAM, CloudTrail, AWS Secrets Manager</p>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="contact night" data-scene="field" data-z="12">
-  <div class="wrap">
-    <p class="kicker">Contact</p>
-    <h2>Working on the serving path, or the fleet underneath it?</h2>
-    <p class="contact-sub">I’d like to hear about it. Based in New York and open to relocating anywhere in the US.</p>
-    <p class="contact-actions">
-      <a class="btn btn-light" href="https://www.linkedin.com/in/prateek1709/">Message me on LinkedIn</a>
-      <a class="textlink" href="https://github.com/PrateekKumar1709">GitHub <svg class="i"><use href="#chev"/></svg></a>
-      <a class="textlink" href="https://medium.com/@prateek17">Medium <svg class="i"><use href="#chev"/></svg></a>
-    </p>
-  </div>
-</section>
-
+<section id="contact" class="contact stage" data-scene="end"><div class="contact-in">
+  <h2>Let’s talk.</h2>
+  <p>About inference, GPU platforms, a role, or a talk you’d like me to give. LinkedIn is the quickest way to reach me.</p>
+  <div class="hero-actions"><a class="pill solid" href="https://www.linkedin.com/in/prateek1709/"><svg class="b" aria-hidden="true"><use href="#b-linkedin"/></svg>Message me on LinkedIn</a><a class="pill" href="https://github.com/PrateekKumar1709"><svg class="b" aria-hidden="true"><use href="#b-github"/></svg>GitHub</a></div>
+</div></section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-inner">
-    <p>© 2026 Prateek Kumar</p>
-    <p>Built with three.js. The scenes are illustrations.</p>
-  </div>
-</footer>
-
+<footer class="foot"><p>© 2026 Prateek Kumar</p><p>Built with three.js. The scenes are illustrations.</p></footer>
 <script src="app.js"></script>
 </body>
 </html>

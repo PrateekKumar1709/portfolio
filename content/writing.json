@@ -1,0 +1,26 @@
+[
+  {
+    "type": "Article",
+    "title": "MoRI in llm-d: P/D disaggregation and expert parallelism for long context with GLM-5.3 on MI355X",
+    "summary": "How splitting prefill from decode, and moving the KV cache between them over RDMA, changes long-context serving on AMD GPUs.",
+    "venue": "llm-d blog",
+    "date": "Nov 2026",
+    "role": "Co-author",
+    "url": "https://llm-d.ai/blog/serving-long-context-workloads-with-llm-d-and-mori",
+    "art": "handoff"
+  },
+  {
+    "type": "Article",
+    "title": "Seeing through the stack: end-to-end and fine-grained tracing in llm-d",
+    "summary": "Following one inference request across routing, coordination and serving, with the spans that show where the time goes.",
+    "venue": "llm-d blog",
+    "date": "Aug 2026",
+    "role": "Co-author",
+    "url": "https://llm-d.ai/blog/end-to-end-and-fine-grained-tracing-in-llm-d",
+    "art": "trace"
+  },
+  { "type": "Paper", "title": "Foundations and framework for sustainable AI in cloud-native environments", "venue": "CNCF whitepaper", "date": "In progress", "role": "Contributor", "url": "https://github.com/cncf/toc/issues/1675" },
+  { "type": "Paper", "title": "Scheduling for cloud native AI", "venue": "CNCF whitepaper", "date": "In progress", "role": "Contributor" },
+  { "type": "Paper", "title": "Secrets management in GitOps", "venue": "CNCF whitepaper", "date": "In progress", "role": "Contributor" },
+  { "type": "Tutorial", "title": "External Secrets Operator, Vault, Argo CD, KEDA, buildpacks and vClusters", "venue": "LinkedIn articles", "date": "Earlier", "role": "Author", "url": "https://www.linkedin.com/in/prateek1709/recent-activity/articles/" }
+]
