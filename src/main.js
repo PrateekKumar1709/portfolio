@@ -83,9 +83,9 @@ function start() {
   const cam = heroPose(0); let shiftY = 0, W = 1, H = 1;
 
   /* ---------- sizing and quality ---------- */
-  let q = Math.min(devicePixelRatio || 1, 1.75), slow = 0, fast = 0;
+  const cap = () => Math.max(1, Math.min(devicePixelRatio || 1, 1.75, Math.sqrt(2.6e6 / (innerWidth * innerHeight)))); let best = cap(), q = best; // a pixel budget, so a big window costs no more than a small one
   function resize() { W = innerWidth; H = innerHeight; camera.aspect = W / H; renderer.setPixelRatio(q); renderer.setSize(W, H, false); composer.setPixelRatio(q); composer.setSize(W, H); }
-  addEventListener('resize', resize); resize();
+  addEventListener('resize', () => { best = cap(); q = Math.min(q, best); resize(); }); resize();
 
   /* ---------- input: hover, click, drag ---------- */
   const ptr = { x: 0, y: 0, sx: 0, sy: 0, over: false, moved: false, px: 0, py: 0 }, drag = { on: false, d: 0, x: 0, y: 0, touch: false }, orbit = { x: 0, y: 0 };
@@ -149,16 +149,21 @@ function start() {
     root.classList.toggle('hot', !!hit); const label = hit && !drag.on ? a.tip(hit) : '';
     if (label) { tip.textContent = label; tip.style.transform = `translate(${Math.min(ptr.px + 16, W - 290)}px, ${ptr.py + 18}px)`; } tip.classList.toggle('on', !!label);
   }
-  let prev = performance.now(), paused = false, raises = 0; const settle = prev + 3000, best = q; // loading is always slow: judge speed after it
+  let prev = performance.now(), paused = false, raises = 0, span2 = 0, seen = 0, good = 0; const settle = prev + 3000; // loading is always slow: judge speed after it
   function frame(now) {
     requestAnimationFrame(frame);
     const raw = (now - prev) / 1000; prev = now;
     if (!state.live || document.hidden) { if (!paused) tip.classList.remove('on'); ptr.over = false; paused = true; return; } // covered by a solid section: stop drawing
-    if (!paused && raw < 0.25 && now > settle) { // keep it smooth: drop resolution on slow machines, never below 1x of 0.8
-      if (raw > 0.024) { slow++; fast = 0; } else { fast++; if (fast > 30) slow = 0; }
-      if (slow > 40 && q > 0.8) { q = Math.max(0.8, q - 0.25); slow = fast = 0; resize(); }
-      else if (fast > 240 && q < best && raises < 3) { q = Math.min(best, q + 0.25); raises++; slow = fast = 0; resize(); } // a hiccup should not leave it soft
-    } paused = false;
+    if (!paused && raw < 0.7 && now > settle) { // watch the real frame rate, half a second or more at a time (a longer gap is a throttled tab, not a slow one)
+      span2 += raw; seen++;
+      if (span2 > 0.6 && seen > 2) {
+        const fps = seen / span2; span2 = seen = 0;
+        if (fps < 42 && q > 0.8) { q = Math.max(0.8, q * (fps < 24 ? 0.62 : 0.82)); good = 0; resize(); }
+        else if (fps < 55) good = 0;
+        else if (++good >= 5 && q < best && raises < 3) { q = Math.min(best, q * 1.25); raises++; good = 0; resize(); } // a hiccup should not leave it soft
+      }
+    } else span2 = seen = 0;
+    paused = false;
     step(Math.min(raw, 0.05)); composer.render();
   }
   if (typeof LAB !== 'undefined' && LAB) window.__lab = { Ray: THREE.Raycaster, step, draw: () => composer.render(), state, S, fleet, camera, renderer, ptr, get hit() { return hit; }, click: () => { const a = actor(), h = a && cast(a); if (h) a.click(h); return h; } };
