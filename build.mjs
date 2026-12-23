@@ -2,6 +2,7 @@
 // inlines the fonts, so the page works from a web server or opened straight from disk.
 import { build } from 'esbuild';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 
 const out = process.env.OUT || 'site';
@@ -25,7 +26,7 @@ const list = entries.filter((e) => !e.art).map((e) => { const t = e.url ? 'a' : 
 const plural = { Article: 'Articles', Paper: 'Papers', Talk: 'Talks', Tutorial: 'Tutorials' }, kinds = [...new Set(entries.map((e) => e.type))];
 const tabs = ['All', ...kinds].map((k, i) => `<button type="button" data-filter="${i ? k.toLowerCase() : 'all'}" aria-pressed="${!i}">${esc(plural[k] || k)}</button>`).join('');
 const html = fs.readFileSync('src/index.html', 'utf8').replace('<!-- writing:tabs -->', tabs).replace('<!-- writing:cards -->', cards.join('\n')).replace('<!-- writing:list -->', list.join('\n'));
-fs.writeFileSync(path.join(out, 'index.html'), html);
+
 
 let css = fs.readFileSync('src/style.css', 'utf8');
 css = css.replace(/url\("fonts\/([^"]+)"\)/g, (m, f) => {
@@ -34,6 +35,10 @@ css = css.replace(/url\("fonts\/([^"]+)"\)/g, (m, f) => {
   return `url(data:font/woff2;base64,${fs.readFileSync(path.join('node_modules', dir, f)).toString('base64')})`;
 });
 fs.writeFileSync(path.join(out, 'style.css'), css);
+
+// tag the script and styles with their content, so a returning visitor never mixes a new page with old files
+const stamp = (f) => `${f}?v=${createHash('sha256').update(fs.readFileSync(path.join(out, f))).digest('hex').slice(0, 10)}`;
+fs.writeFileSync(path.join(out, 'index.html'), html.replace('"style.css"', `"${stamp('style.css')}"`).replace('"app.js"', `"${stamp('app.js')}"`));
 
 function copyDir(src, dst) {
   fs.mkdirSync(dst, { recursive: true });
