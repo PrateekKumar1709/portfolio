@@ -149,14 +149,15 @@ function start() {
     root.classList.toggle('hot', !!hit); const label = hit && !drag.on ? a.tip(hit) : '';
     if (label) { tip.textContent = label; tip.style.transform = `translate(${Math.min(ptr.px + 16, W - 290)}px, ${ptr.py + 18}px)`; } tip.classList.toggle('on', !!label);
   }
-  let prev = performance.now(), paused = false;
+  let prev = performance.now(), paused = false, raises = 0; const settle = prev + 3000, best = q; // loading is always slow: judge speed after it
   function frame(now) {
     requestAnimationFrame(frame);
     const raw = (now - prev) / 1000; prev = now;
     if (!state.live || document.hidden) { if (!paused) tip.classList.remove('on'); ptr.over = false; paused = true; return; } // covered by a solid section: stop drawing
-    if (!paused && raw < 0.25) { // keep it smooth: drop resolution on slow machines, never below 1x of 0.8
+    if (!paused && raw < 0.25 && now > settle) { // keep it smooth: drop resolution on slow machines, never below 1x of 0.8
       if (raw > 0.024) { slow++; fast = 0; } else { fast++; if (fast > 30) slow = 0; }
-      if (slow > 40 && q > 0.8) { q = Math.max(0.8, q - 0.25); slow = 0; resize(); }
+      if (slow > 40 && q > 0.8) { q = Math.max(0.8, q - 0.25); slow = fast = 0; resize(); }
+      else if (fast > 240 && q < best && raises < 3) { q = Math.min(best, q + 0.25); raises++; slow = fast = 0; resize(); } // a hiccup should not leave it soft
     } paused = false;
     step(Math.min(raw, 0.05)); composer.render();
   }
